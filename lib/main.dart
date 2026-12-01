@@ -198,8 +198,11 @@ class _NexoraHomeState extends State<NexoraHome> {
                     ),
                   ],
                 ),
-              ] else ...[
-                Container(
+              ] else if (selectedIndex == 1) ...[
+  const AIChatScreen(),
+] else ...[
+  Container(
+                
                   width: double.infinity,
                   padding: const EdgeInsets.all(25),
                   decoration: BoxDecoration(
@@ -338,3 +341,135 @@ class FeatureCard extends StatelessWidget {
     );
   }
 }// NEXORA Update
+
+class AIChatScreen extends StatefulWidget {
+  const AIChatScreen({super.key});
+
+  @override
+  State<AIChatScreen> createState() => _AIChatScreenState();
+}
+
+class _AIChatScreenState extends State<AIChatScreen> {
+  final TextEditingController controller =
+      TextEditingController();
+
+  final List<String> messages = [];
+
+  void sendMessage() {
+    final text = controller.text.trim();
+
+    if (text.isEmpty) return;
+
+    setState(() {
+      messages.add(text);
+      controller.clear();
+    });
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 520,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: const Color(0xFF151C32),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: const Color(0xFF293450),
+        ),
+      ),
+      child: Column(
+        children: [
+          const Icon(
+            Icons.auto_awesome,
+            size: 45,
+            color: Color(0xFF8B5CF6),
+          ),
+          const SizedBox(height: 10),
+          const Text(
+            'NEXORA AI',
+            style: TextStyle(
+              fontSize: 23,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const Text(
+            'Your Intelligent Assistant',
+            style: TextStyle(color: Colors.white60),
+          ),
+          const Divider(height: 25),
+          Expanded(
+            child: messages.isEmpty
+                ? const Center(
+                    child: Text(
+                      'Hello! How can I help you?',
+                      style: TextStyle(
+                        color: Colors.white70,
+                      ),
+                    ),
+                  )
+                : ListView.builder(
+                    itemCount: messages.length,
+                    itemBuilder: (context, index) {
+                      return Align(
+                        alignment: Alignment.centerRight,
+                        child: Container(
+                          margin: const EdgeInsets.only(
+                            bottom: 10,
+                          ),
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF49317D),
+                            borderRadius:
+                                BorderRadius.circular(15),
+                          ),
+                          child: Text(messages[index]),
+                        ),
+                      );
+                    },
+                  ),
+          ),
+          Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: controller,
+                  style: const TextStyle(
+                    color: Colors.white,
+                  ),
+                  decoration: InputDecoration(
+                    hintText: 'Ask anything...',
+                    hintStyle: const TextStyle(
+                      color: Colors.white54,
+                    ),
+                    filled: true,
+                    fillColor: const Color(0xFF202A42),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              IconButton(
+                onPressed: sendMessage,
+                icon: const Icon(
+                  Icons.send_rounded,
+                  color: Color(0xFF8B5CF6),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
